@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison Art de la Table | L'Élégance du Luxe</title>
+    <!-- Import des polices Google Fonts : Playfair Display (Luxe/Titres) et Lato (Lecture) -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --primary-color: #1a1a1a; /* Noir charbon doux */
+            --accent-color: #D4AF37; /* Or métallique */
+            --bg-color: #FAFAFA; /* Blanc cassé très léger */
+            --text-color: #555555;
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-color);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- HERO SECTION --- */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Effet Parallax */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        #home h1 {
+            font-family: var(--font-title);
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        #home p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .btn-gold {
+            padding: 15px 30px;
+            border: 1px solid #fff;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            transition: all 0.4s ease;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fff;
+        }
+
+        /* --- SECTIONS GÉNÉRALES --- */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .section-title .divider {
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-color);
+            margin: 0 auto;
+        }
+
+        /* --- A PROPOS --- */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            text-align: justify;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 2px;
+            box-shadow: 10px 10px 0px var(--accent-color);
+        }
+
+        /* --- COLLECTIONS (GRID) --- */
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            position: relative;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-family: var(--font-title);
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .price {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        /* --- SAVOIR FAIRE (Bandeau) --- */
+        #savoir-faire {
+            background-color: var(--primary-color);
+            color: #fff;
+            width: 100%;
+            max-width: 100%; /* Full width */
+            text-align: center;
+        }
+
+        #savoir-faire h2 {
+            color: var(--accent-color);
+            font-family: var(--font-title);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .feature-item i {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        /* --- CONTACT --- */
+        .contact-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea {
+            padding: 15px;
+            border: 1px solid #ddd;
+            background: transparent;
+            font-family: var(--font-body);
+            font-size: 1rem;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        button[type="submit"] {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #111;
+            color: #888;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.8rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; flex-direction: column; gap: 15px; }
+            #home h1 { font-size: 2.5rem; }
+            .about-content { flex-direction: column; }
+            .contact-container { flex-direction: column; }
+            .about-image img { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Maison Art de la Table</div>
+        <div class="nav-links">
+            <a href="#home">Accueil</a>
+            <a href="#about">L'Esprit</a>
+            <a href="#collections">Collections</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero / Header -->
+    <header id="home">
+        <h1>Maison Art de la Table</h1>
+        <p>L'excellence de la vaisselle haute couture</p>
+        <a href="#collections" class="btn-gold">Découvrir la Collection</a>
+    </header>
+
+    <!-- Section: L'Esprit de la Maison (About) -->
+    <section id="about">
+        <div class="section-title">
+            <h2>L'Esprit de la Maison</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="about-content">
+            <div class="about-image">
+                <!-- Image d'ambiance table luxe -->
+                <img src="https://images.unsplash.com/photo-1574360782352-78d9b4c09d43?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Table dressée luxe">
+            </div>
+            <div class="about-text">
+                <p>Depuis sa création, <strong>Maison Art de la Table</strong> incarne l'élégance à la française. Nous croyons que chaque repas est une célébration, un moment suspendu où la beauté des objets rencontre la finesse des mets.</p>
+                <br>
+                <p>Nos collections de porcelaine fine, de cristallerie et d'orfèvrerie sont sélectionnées pour leur rareté et leur finition impeccable. Destinées aux amateurs de beau et aux tables prestigieuses, nos pièces traversent le temps avec grâce et distinction.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Nos Collections (Produits) -->
+    <section id="collections">
+        <div class="section-title">
+            <h2>Nos Collections Signature</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div class="collection-grid">
+            <!-- Produit 1 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1512413596956-659f81285327?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Assiette Or">
+                </div>
+                <div class="product-info">
+                    <h3>Service Royal Gold</h3>
+                    <p>Porcelaine liseré or 24 carats</p>
+                </div>
+            </div>
+
+            <!-- Produit 2 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1594411448858-a5509a25b29c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Verres Cristal">
+                </div>
+                <div class="product-info">
+                    <h3>Cristal Impérial</h3>
+                    <p>Verres soufflés bouche</p>
+                </div>
+            </div>
+
+            <!-- Produit 3 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1584269600464-370526ddbc57?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Couverts Argent">
+                </div>
+                <div class="product-info">
+                    <h3>Couverts Renaissance</h3>
+                    <p>Argent massif ciselé</p>
+                </div>
+            </div>
+             <!-- Produit 4 -->
+             <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1603194018783-653ba3635742?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Théière Luxe">
+                </div>
+                <div class="product-info">
+                    <h3>Service à Thé Orient</h3>
+                    <p>Céramique émaillée main</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Savoir-Faire / Luxe (Intercalaire) -->
+    <section id="savoir-faire">
+        <h2>Un Savoir-Faire d'Exception</h2>
+        <div class="features">
+            <div class="feature-item">
+                <p>ARTISANAT D'ART</p>
+            </div>
+            <div class="feature-item">
+                <p>MATÉRIAUX NOBLES</p>
+            </div>
+            <div class="feature-item">
+                <p>DESIGN INTEMPOREL</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Contact Us -->
+    <section id="contact">
+        <div class="section-title">
+            <h2>Nous Contacter</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Showroom Privé</h3>
+                <p>Venez découvrir nos collections sur rendez-vous dans notre showroom parisien.</p>
+                <br>
+                <p><strong>Adresse :</strong><br>12 Avenue Montaigne<br>75008 Paris, France</p>
+                <p><strong>Téléphone :</strong><br>+33 1 42 00 00 00</p>
+                <p><strong>Email :</strong><br>contact@maison-artdelatable.com</p>
+            </div>
+
+            <div class="contact-form">
+                <form id="contactForm">
+                    <input type="text" placeholder="Votre Nom" required>
+                    <input type="email" placeholder="Votre Email" required>
+                    <input type="text" placeholder="Objet de la demande">
+                    <textarea rows="5" placeholder="Votre Message" required></textarea>
+                    <button type="submit">Envoyer le message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Maison Art de la Table. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        // Petit script pour gérer l'envoi du formulaire (Simulation)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci. Votre message a bien été transmis à notre conciergerie. Nous vous répondrons sous 24h.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
